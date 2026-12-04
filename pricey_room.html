@@ -151,6 +151,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;back
 .me-btn{border:1px solid #e0ddd6;background:#fff;border-radius:20px;padding:0.35rem 0.7rem;font-size:0.74rem;color:#555;cursor:pointer;font-family:inherit;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis;}
 .react-chip.mine{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
 .react-add{color:#999;}
+.twe{width:1.1em;height:1.1em;vertical-align:-0.18em;}
 .react-picker{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;padding:6px;background:#fff;border:1px solid #e0ddd6;border-radius:10px;}
 .react-opt{border:none;background:#f7f5f0;border-radius:8px;padding:4px 8px;font-size:0.9rem;cursor:pointer;font-family:inherit;}
 .react-opt b,.react-chip b{font-weight:800;color:#c0392b;}
@@ -876,7 +877,11 @@ function postCardHtml(p){
 
 
 // 댓글
-const REACTIONS=[['up','👍'],['down','👎'],['heart','❤️'],['angry','😡'],['cry','😢'],['tongue','😜'],['q','❓'],['ex','❗'],['dup','👍👍'],['jjol','<b>쫄</b>'],['tank','<b>탱</b>']];
+// 윈도우 10 등 옛 기기에서 엑박이 나는 최신 이모지는 그림으로 보여 준다
+function twe(code,alt){return `<img class="twe" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/${code}.svg" alt="${alt}" draggable="false">`;}
+const REACTIONS=[['up','👍'],['down','👎'],['heart','❤️'],['angry','😡'],['cry','😢'],['tongue','😜'],['q','❓'],['ex','❗'],['dup','👍👍'],['jjol','<b>쫄</b>'],['tank','<b>탱</b>'],
+  ['vein','💢'],['fire','🧨'],['saw',twe('1fa9a','🪚')],['noentry','⛔'],['sweat','💦'],['gun','🔫'],['bomb','💣'],['knife','🔪'],
+  ['sob','😭'],['rofl','🤣'],['tearsup',twe('1f979','🥹')],['melt',twe('1fae0','🫠')],['hot','🔥'],['100','💯'],['clap','👏'],['pray','🙏'],['eyes','👀'],['boom','🤯']];
 let openReactPicker=null, openWho=null;
 function myNick(){return me.nick;}
 function updateMeBtn(){const b=document.getElementById('me-btn');if(b)b.textContent=me.nick?'👤 '+me.nick:'👤 로그인';}
